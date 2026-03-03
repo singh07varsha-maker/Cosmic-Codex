@@ -1,0 +1,115 @@
+/* ===== MOBILE FIRST ===== */
+.grid-container{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2em;
+
+    grid-template-areas:
+    "box1"
+    "box2"
+    "box3"
+    "box4"
+    "box5"
+    "box6"
+    "box7";
+
+    padding: 15px;
+}
+
+/* Cards */
+.cards{
+    background-color: #131313;
+    box-shadow: 0 0 10px rgba(57, 13, 86, 0.875);
+    transition: 0.4s ease;
+    padding: 20px;
+    text-align: center;
+    color: #eeeeee;
+    border-radius: 12px;
+}
+.cards:hover{
+    transform: translateY(-10px);
+    animation: Glow 0.9s infinite alternate;
+}
+@keyframes Glow{
+    0%{
+        box-shadow: 0 0 20px 
+        rgb(8, 0, 255);
+    }
+    50%{
+        box-shadow: 0 0 20px
+        rgb(0, 110, 255);
+    }
+    100%{
+        box-shadow: 0 0 20px
+        rgb(0, 4, 255);
+    }
+}
+
+
+.navlist{
+    text-align: center;
+    padding: 0;
+    font-size: 16;
+}
+
+.navlist li{
+    display: inline-block; 
+    font-size: 16;  
+    margin: 10px 0;
+    list-style: none;
+}
+
+.navlist a{
+    font-size: 16;
+    color: #eeeeee;
+    text-decoration: underline;
+    padding: 8px 12px;
+    display: inline-block;
+}
+
+.navlist a:hover{
+    color: #0099ff;
+    text-decoration: none;
+    font-size: 16;
+}
+h1{
+    font-size: clamp(26px, 6vw, 36px);
+    text-decoration: underline;
+}
+
+h2{
+    font-size: clamp(20px, 5vw, 24px);
+    text-decoration: underline;
+}
+h1:hover, h2:hover{
+    text-decoration: none;
+    color:#0099ff;
+    transition: 0.5s;
+}
+
+/* ===== TABLET ===== */
+@media(min-width: 768px){
+
+    .grid-container{
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+        "box1 box1"
+        "box2 box2"
+        "box3 box4"
+        "box5 box6"
+        "box7 box7";
+    }
+}
+/*Desktop*/
+@media(min-width: 1024px){
+
+    .grid-container{
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+        "box1 box1 box1 box1"
+        "box2 box2 box2 box2"
+        "box3 box4 box5 box6"
+        "box3 box4 box5 box6"
+        "box7 box7 box7 box7";
+    }
+}

@@ -1,0 +1,128 @@
+/* ===== MOBILE FIRST ===== */
+.card-container{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2em;
+
+    grid-template-areas:
+    "box1"
+    "box2"
+    "box3"
+    "box4"
+    "box5"
+    "box6"
+    "box7";
+
+    padding: 15px;
+}
+body{
+    background: url(backgroundGalaxy.jpeg) no-repeat center center;
+    background-size: cover;
+}
+/* Cards */
+.cards{
+    background-color: #131313;
+    color: #eeeeee;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(57, 13, 86, 0.875);
+    transition: 0.4s ease;
+}
+
+.cards:hover{
+    transform: translateY(-10px);
+    animation: Glow 0.9s infinite alternate;
+}
+@keyframes Glow{
+    0%{
+        box-shadow: 0 0 20px 
+        rgb(8, 0, 255);
+    }
+    50%{
+        box-shadow: 0 0 20px
+        rgb(0, 110, 255);
+    }
+    100%{
+        box-shadow: 0 0 20px
+        rgb(0, 4, 255);
+    }
+}
+
+
+.navlist{
+    padding: 0;
+    text-align: center;
+    font-size: 16;
+}
+
+.navlist li{
+    display: inline-block; 
+    list-style: none;
+    margin: 10px 0;
+    font-size: 16;
+}
+
+.navlist a{
+    color: #eeeeee;
+    text-decoration: underline;
+    padding: 8px 12px;
+    display: inline-block;
+    font-size: 16;
+}
+
+.navlist a:hover{
+    color: #0099ff;
+    font-size: 16;
+    text-decoration: none;
+}
+
+/* Lists inside cards */
+ul{
+    padding-left: 20px;
+    text-align: left;
+}
+
+/* Typography */
+h1{
+    font-size: clamp(26px, 6vw, 36px);
+    text-decoration: underline;
+}
+
+h2{
+    font-size: clamp(20px, 5vw, 24px);
+    text-decoration: underline;
+}
+h1:hover, h2:hover{
+    text-decoration: none;
+    color:#0099ff;
+    transition: 0.5s;
+}
+
+/* ===== TABLET ===== */
+@media (min-width: 768px){
+
+    .card-container{
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+        "box1 box1"
+        "box2 box2"
+        "box3 box4"
+        "box5 box6"
+        "box7 box7";
+    }
+}
+
+/*  DESKTOP */
+@media (min-width: 1024px){
+
+    .card-container{
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+        "box1 box1 box1 box1"
+        "box2 box2 box2 box2"
+        "box3 box4 box5 box6"
+        "box3 box4 box5 box6"
+        "box7 box7 box7 box7";
+    }
+}
